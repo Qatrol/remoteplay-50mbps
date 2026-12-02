@@ -124,6 +124,26 @@ powershell -ExecutionPolicy Bypass -File hide-toolbar.ps1
 
 Stop it anytime — the toolbar comes back.
 
+## Monitor (optional)
+
+`rp_monitor.py` is a small always-on-top window that shows the live stream rate, the value baked into the DLL, and lets you change the target bitrate without touching the console:
+
+- **Current stream** — measured from the active network adapter (approximate, but matches what the client receives)
+- **Target (in dll)** — the value the client will request on the next connection
+- **Apply** — writes the new value into `RpCtrlWrapper.dll`; if the client is running, the change is queued and the **Restart** button lights up
+- **Restart** — closes the client, writes the queued value, starts the client again; the highlight goes away
+- **Log** — timestamped actions and warnings (low-quality icon, stream drops)
+
+Run it with:
+
+```powershell
+pythonw rp_monitor.py
+```
+
+It starts PS Remote Play automatically if it is not running.
+
+> **About changing bitrate mid-stream:** the PS5 negotiates video bitrate once, on connection. We tested calling the internal `setbwspeed` on a live session — the call succeeds (`rc=0`) but the stream does not change, because the server does not renegotiate during streaming. That is a protocol limit, not a client limitation. The monitor therefore applies a new value on the next connection.
+
 ## FAQ
 
 **Does this work on PS4?**
