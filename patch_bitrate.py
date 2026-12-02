@@ -91,7 +91,8 @@ def main() -> int:
         print(f"[+] Backup created: {backup}")
 
     for off in offsets:
-        if read_current(data, off) == ORIGINAL_BITRATE:
+        value = read_current(data, off)
+        if 1000 <= value <= 100000:
             struct.pack_into("<i", data, off, args.bitrate)
 
     try:
@@ -101,7 +102,7 @@ def main() -> int:
         print("[!] Access denied. Close PS Remote Play and run as Administrator.")
         return 3
 
-    print(f"[+] Bitrate patched: {ORIGINAL_BITRATE} -> {args.bitrate} kbps")
+    print(f"[+] Bitrate patched -> {args.bitrate} kbps")
     print("    Close PS Remote Play and start it again.")
     return 0
 

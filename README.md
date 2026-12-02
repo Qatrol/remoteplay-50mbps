@@ -100,7 +100,9 @@ Practical range for a PS5 stream over the internet:
 | **50 000** | clean 1080p, wants a stable channel |
 | 80 000+ | overkill, packet loss will bite back |
 
-Higher is not automatically better: if your uplink can't carry it, you get stutter instead of blur. Watch the stream for a few minutes after changing.
+Higher is not automatically better: if your **downlink** can't carry it, you get stutter and the adaptive layer collapses to a few Mbps instead of blur. Watch the stream for a few minutes after changing.
+
+**Measure first.** Remote Play video travels *to* your PC, so the number that matters is your **download** speed. A 50 Mbps setting on a 20 Mbps link performs worse than the 15 Mbps default: the client asks for more than the pipe can deliver, the server backs off, and the picture ends up mushier than stock. Pick a value around 80% of your measured download speed.
 
 ## Restore the original
 
